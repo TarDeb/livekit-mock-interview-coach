@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+/* Custom LiveKit BarVisualizer styling */
+.coach-visualizer.lk-audio-bar-visualizer {
+  background: transparent;
+  gap: 0.5rem;
+  height: 112px;
+  padding: 0;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+.coach-visualizer .lk-audio-bar {
+  width: 10px;
+  min-height: 14px;
+  border-radius: 9999px;
+  background-color: rgba(148, 163, 184, 0.25);
+  transition: background-color 180ms ease, height 90ms ease;
+}
+
+.coach-visualizer .lk-audio-bar.lk-highlighted {
+  background-color: rgb(129, 140, 248);
+  box-shadow: 0 0 18px rgba(129, 140, 248, 0.45);
+}
+
+.coach-visualizer[data-lk-va-state="listening"] .lk-audio-bar.lk-highlighted {
+  background-color: rgb(52, 211, 153);
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.45);
+}
+
+.coach-visualizer[data-lk-va-state="thinking"] .lk-audio-bar.lk-highlighted {
+  background-color: rgb(251, 191, 36);
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
+}
+
+.coach-visualizer[data-lk-va-state="speaking"] .lk-audio-bar.lk-highlighted {
+  background-color: rgb(129, 140, 248);
+  box-shadow: 0 0 20px rgba(129, 140, 248, 0.55);
+}
